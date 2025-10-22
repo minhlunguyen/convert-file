@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  media-converter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5005:3005"
+    environment:
+      - APP_PORT=3005
+      - REDIS_URL=cache:6379
+      - REDIS_PASSWORD=your_redis_password
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    name: appnetwork
